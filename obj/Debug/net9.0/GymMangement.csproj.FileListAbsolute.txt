@@ -59,7 +59,6 @@ C:\Users\Marc\source\repos\GymMangement\GymMangement\bin\Debug\net9.0\System.Mem
 C:\Users\Marc\source\repos\GymMangement\GymMangement\bin\Debug\net9.0\System.Runtime.Caching.dll
 C:\Users\Marc\source\repos\GymMangement\GymMangement\bin\Debug\net9.0\System.Security.Cryptography.ProtectedData.dll
 C:\Users\Marc\source\repos\GymMangement\GymMangement\bin\Debug\net9.0\System.Security.Permissions.dll
-C:\Users\Marc\source\repos\GymMangement\GymMangement\bin\Debug\net9.0\System.Text.Json.dll
 C:\Users\Marc\source\repos\GymMangement\GymMangement\bin\Debug\net9.0\System.Windows.Extensions.dll
 C:\Users\Marc\source\repos\GymMangement\GymMangement\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
 C:\Users\Marc\source\repos\GymMangement\GymMangement\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
@@ -231,3 +230,16 @@ C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\ref\GymMan
 C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\compressed\xg97ba6pse-{0}-nswed3g6lk-nswed3g6lk.gz
 C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\compressed\iyzrs3roqg-{0}-4yzn95he1t-4yzn95he1t.gz
 C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\compressed\vxhavozz66-{0}-f1wult1rm7-f1wult1rm7.gz
+C:\Users\Marc\source\repos\GymMangement\GymMangement\bin\Debug\net9.0\GymMangement.runtimeconfig.dev.json
+C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\HotReload\browser-tools-key.public.json
+C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\HotReload\browser-tools-key.private.json
+C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\GymMangement.sourcelink.json
+C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\jsmodules\jsmodules.build.manifest.json
+C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\scopedcss\scopedcss.cache
+C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\compressed\b2isu4x8u4-{0}-tchfgznwy8-tchfgznwy8.gz
+C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\compressed\778oarq4vi-{0}-81e3tfm2hq-81e3tfm2hq.gz
+C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\compressed\7fn0ht5jf2-{0}-v1vy2to33n-v1vy2to33n.gz
+C:\Users\Marc\source\repos\GymMangement\GymMangement\obj\Debug\net9.0\compressed\kw1odjmyhp-{0}-ysew0n4kjn-ysew0n4kjn.gz

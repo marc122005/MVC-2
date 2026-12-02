@@ -1,5 +1,5 @@
 ﻿
-@model IEnumerable<GymMangement.Models.Plans>
+@model IEnumerable<GymMangement.ViewModel.PlanViewModel>
 
 @{
     ViewData["Title"] = "Plans";
@@ -49,7 +49,7 @@
                         @if(plan.IsActive)
                         {
                             <div class="card-foot">
-                            <a class="btn-r btn-outline-r btn-sm-r" asp-action="Edit" asp-route-id="@plan.Id"><i class="bi bi-pencil"></i> Edit</a>
+                            <a class="btn-r btn-outline-r btn-sm-r" asp-action="Edit" asp-route-id="@plan.id"><i class="bi bi-pencil"></i> Edit</a>
                             <form action="#" method="post" style="flex:1;display:flex" data-confirm="Deactivate @plan.Name Monthly? It won't be available for new memberships.">
                                 <button type="submit" class="btn-r btn-soft-danger btn-sm-r" style="flex:1"><i class="bi bi-pause-circle"></i> Deactivate</button>
                             </form>
@@ -59,7 +59,6 @@
                         else
                         {
                             <div class="card-foot">
-                            <a class="btn-r btn-outline-r btn-sm-r" asp-action="Edit" asp-route-id="@plan.Id"><i class="bi bi-pencil"></i> Edit</a>
                             <form action="#" method="post" style="flex:1;display:flex" data-confirm="Activate @plan.Name Monthly? It will be available for new memberships.">
                                 <button type="submit" class="btn-r btn-soft-ok btn-sm-r" style="flex:1"><i class="bi bi-play-circle"></i> Activate</button>
                             </form>

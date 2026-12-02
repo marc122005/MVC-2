@@ -6,6 +6,10 @@ namespace GymMangement.Contexts
 {
     public class GymDBContext : DbContext
     {
+        public GymDBContext(DbContextOptions<GymDBContext> options)
+        : base(options)
+        {
+        }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
