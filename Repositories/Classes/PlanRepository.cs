@@ -18,7 +18,7 @@ namespace GymMangement.Repositories.Classes
             await _context.Plans.AddAsync(plan);
         }
 
-        public async Task<List<Plans>> GetAllPlans()
+        public async Task<List<Plans>> GetAllPlans(CancellationToken ct)
         {
             return await _context.Plans.ToListAsync();
         }
@@ -33,11 +33,11 @@ namespace GymMangement.Repositories.Classes
             await _context.SaveChangesAsync();
         }
 
-        public Task<int> UpdateAsync(CancellationToken ct)
+        public async Task<int> UpdateAsync(CancellationToken ct)
         {
             try
             {
-                return _context.SaveChangesAsync(ct);
+                return await _context.SaveChangesAsync(ct);
 
             }
             catch (DbUpdateConcurrencyException ex)

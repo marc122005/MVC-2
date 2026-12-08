@@ -1,6 +1,8 @@
 using GymMangement.Contexts;
 using GymMangement.Repositories.Classes;
 using GymMangement.Repositories.Interfaces;
+using GymMangement.Services.Classes;
+using GymMangement.Services.Interface;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymMangement
@@ -20,6 +22,9 @@ namespace GymMangement
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+            builder.Services.AddScoped<IPlanServices, PlanServices>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberServices, MemberServices>();
 
             var app = builder.Build();
 

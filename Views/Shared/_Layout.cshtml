@@ -62,13 +62,15 @@
             </header>
 
             <!-- ==================== PAGE CONTENT: /Home/Index ==================== -->
-            @RenderBody()
+            <main class="content">
+                @RenderBody()
+            </main>
             <!-- ================== END PAGE CONTENT ================== -->
         </div>
     </div>
     
 
-   
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="assets/js/site.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
