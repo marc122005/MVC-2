@@ -3,9 +3,11 @@ using System.Linq.Expressions;
 
 namespace GymMangement.Repositories.Interfaces
 {
-    public interface IMemberShipRepository
+    public interface IMemberShipRepository : IGeneraicRepository<MemberShip>
     {
-        Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct = default);
+        Task<IEnumerable<MemberShip>> GetAllMemberShipsWithMembersAndPlansAsync(Expression<Func<MemberShip, bool>>? predicate = null, CancellationToken ct = default);
 
+        // The member's active or upcoming membership (not expired), or null
+        Task<MemberShip?> GetCurrentMemberShipAsync(int memberId, bool tracking = false, CancellationToken ct = default);
     }
 }

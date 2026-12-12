@@ -2,12 +2,8 @@
 
 namespace GymMangement.Repositories.Interfaces
 {
-    public interface IPlanRepository 
+    public interface IPlanRepository : IGeneraicRepository<Plans>
     {
-        Task<List<Plans>> GetAllPlans(CancellationToken ct);
-        Task<Plans?> GetPlanById(int id , CancellationToken ct);
-        Task AddAsync(Plans plan);
-        Task SaveAsync();
-        Task<int> UpdateAsync(CancellationToken ct);
+        // Plan-only queries go here
     }
 }

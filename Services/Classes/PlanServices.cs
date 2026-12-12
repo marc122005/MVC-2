@@ -1,4 +1,4 @@
-﻿
+﻿using AutoMapper;
 using GymMangement.Repositories.Interfaces;
 using GymMangement.Services.Interface;
 using GymMangement.ViewModel;
@@ -9,33 +9,28 @@ namespace GymMangement.Services.Classes
     {
         private readonly IPlanRepository _planRepository;
         private readonly IMemberShipRepository _memberShipRepository;
+        private readonly IMapper _mapper;
 
         public PlanServices(
             IPlanRepository planRepository,
-            IMemberShipRepository memberShipRepository)
+            IMemberShipRepository memberShipRepository,
+            IMapper mapper)
         {
             _planRepository = planRepository;
             _memberShipRepository = memberShipRepository;
+            _mapper = mapper;
         }
 
         public async Task<IEnumerable<PlanViewModel>> GetAllPlansAsync(CancellationToken ct)
         {
-            var plans = await _planRepository.GetAllPlans(ct);
+            var plans = await _planRepository.GetAllAsync(cancellationToken: ct);
 
-            return plans.Select(p => new PlanViewModel
-            {
-                id = p.Id,
-                Name = p.Name,
-                Description = p.Description,
-                Price = p.Price,
-                DurationDays = p.DurationDays,
-                IsActive = p.IsActive
-            });
+            return _mapper.Map<IEnumerable<PlanViewModel>>(plans);
         }
 
         public async Task<EditPlanViewModel> GetPlanToUpdateAsync(int id, CancellationToken ct = default)
         {
-            var plan = await _planRepository.GetPlanById(id, ct);
+            var plan = await _planRepository.GetByIdAsync(id, cancellationToken: ct);
 
             if (plan == null || !plan.IsActive)
                 return null;
@@ -48,13 +43,7 @@ namespace GymMangement.Services.Classes
             if (hasActiveMembership)
                 return null;
 
-            return new EditPlanViewModel
-            {
-                Name = plan.Name,
-                Description = plan.Description,
-                Price = plan.Price,
-                DurationDays = plan.DurationDays
-            };
+            return _mapper.Map<EditPlanViewModel>(plan);
         }
 
         
@@ -68,7 +57,7 @@ namespace GymMangement.Services.Classes
                 return false;
 
             var planFromDb =
-                await _planRepository.GetPlanById(id, ct);
+                await _planRepository.GetByIdAsync(id, tracking: true, cancellationToken: ct);
 
             if (planFromDb == null || !planFromDb.IsActive)
                 return false;
@@ -81,23 +70,20 @@ namespace GymMangement.Services.Classes
             if (hasActiveMembership)
                 return false;
 
-            planFromDb.Name = plan.Name;
-            planFromDb.Description = plan.Description;
-            planFromDb.Price = plan.Price;
-            planFromDb.DurationDays = plan.DurationDays;
+            _mapper.Map(plan, planFromDb);
 
-            var result = await _planRepository.UpdateAsync(ct);
+            var result = await _planRepository.SaveChangesAsync(ct);
 
             return result > 0;
         }
 
         public async Task<bool> TogglePlanStatusAsync(int id, CancellationToken ct = default)
         {
-            var plan = await _planRepository.GetPlanById(id, ct);
+            var plan = await _planRepository.GetByIdAsync(id, tracking: true, cancellationToken: ct);
             if (plan == null)
                 return false;
             plan.IsActive = !plan.IsActive;
-            var result = await _planRepository.UpdateAsync(ct);
+            var result = await _planRepository.SaveChangesAsync(ct);
             return result > 0;
         }
     }

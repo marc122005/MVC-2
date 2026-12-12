@@ -4,6 +4,7 @@ wwwroot\bootstrap-icons\font\fonts\bootstrap-icons.woff2
 wwwroot\css\route.css
 wwwroot\css\site.css
 wwwroot\favicon.ico
+wwwroot\Files\plans.json
 wwwroot\images\default-avatar.png
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
@@ -130,3 +131,4 @@ C:\Users\Marc\source\repos\GymMangement\GymMangement\wwwroot\lib\jquery\dist\jqu
 C:\Users\Marc\source\repos\GymMangement\GymMangement\wwwroot\lib\jquery\dist\jquery.slim.min.js
 C:\Users\Marc\source\repos\GymMangement\GymMangement\wwwroot\lib\jquery\dist\jquery.slim.min.map
 C:\Users\Marc\source\repos\GymMangement\GymMangement\wwwroot\lib\jquery\LICENSE.txt
+C:\Users\Marc\source\repos\GymMangement\GymMangement\wwwroot\Files\plans.json

@@ -1,4 +1,5 @@
 using GymMangement.Contexts;
+using GymMangement.Mapping;
 using GymMangement.Repositories.Classes;
 using GymMangement.Repositories.Interfaces;
 using GymMangement.Services.Classes;
@@ -9,7 +10,7 @@ namespace GymMangement
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -25,8 +26,15 @@ namespace GymMangement
             builder.Services.AddScoped<IPlanServices, PlanServices>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberServices, MemberServices>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ITrainerServices, TrainerServices>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
+
+            builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
 
             var app = builder.Build();
+
+            await app.MigrationAndSeedData();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

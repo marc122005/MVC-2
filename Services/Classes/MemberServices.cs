@@ -1,6 +1,5 @@
-﻿using GymMangement.Models;
-using GymMangement.Models.Enums;
-using GymMangement.Repositories.Classes;
+﻿using AutoMapper;
+using GymMangement.Models;
 using GymMangement.Repositories.Interfaces;
 using GymMangement.Services.Interface;
 using GymMangement.ViewModel;
@@ -10,72 +9,97 @@ namespace GymMangement.Services.Classes
     public class MemberServices : IMemberServices
     {
         readonly IMemberRepository _memberRepository;
-        
+        readonly IMemberShipRepository _memberShipRepository;
+        readonly IMapper _mapper;
 
-        public MemberServices(IMemberRepository memberRepository)
+        public MemberServices(IMemberRepository memberRepository, IMemberShipRepository memberShipRepository, IMapper mapper)
         {
             _memberRepository = memberRepository;
+            _memberShipRepository = memberShipRepository;
+            _mapper = mapper;
         }
 
         public async Task<bool> CreateMemberAsync(MemberCreateViewModel memberCreateViewModel, CancellationToken cancellationToken = default)
         {
-            var member = new Member
-            {
-                Name = memberCreateViewModel.Name,
-                Email = memberCreateViewModel.Email,
-                Phone = memberCreateViewModel.Phone,
-                Gender = memberCreateViewModel.Gender,
-                DateOfBrith = memberCreateViewModel.DateOfBirth.ToDateTime(TimeOnly.MinValue),
-                Address = new Address
-                {
-                    Building = memberCreateViewModel.BuildingNumber,
-                    Street = memberCreateViewModel.Street,
-                    City = memberCreateViewModel.City
-                }
-            };
-            var result = await _memberRepository.CreateAsync(member, cancellationToken);
+            var member = _mapper.Map<Member>(memberCreateViewModel);
+            var result = await _memberRepository.AddAsync(member, cancellationToken);
             return result > 0;
         }
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken cancellationToken)
         {
-            var member = await _memberRepository.GetAllAsync(cancellationToken);
+            var members = await _memberRepository.GetAllAsync(cancellationToken: cancellationToken);
 
-            if (member == null)
+            if (members == null)
             {
                 throw new Exception("No members found");
             }
 
-            return member.Select(m => new MemberViewModel
-            {
-                Id = m.Id,
-                Name = m.Name,
-                Email = m.Email,
-                Phone = m.Phone
-            });
+            return _mapper.Map<IEnumerable<MemberViewModel>>(members);
         }
 
         public async Task<MemberDetailsViewModel?> GetByIdMembersAsync(int id, CancellationToken cancellationToken)
         {
-            var member = await _memberRepository.GetByIdAsync(id, cancellationToken);
+            var member = await _memberRepository.GetByIdAsync(id, cancellationToken: cancellationToken);
             if (member == null)
             {
                 return null;
             }
-            return new MemberDetailsViewModel
+            var details = _mapper.Map<MemberDetailsViewModel>(member);
+
+            // current plan panel on Details / warning on Delete
+            var current = await _memberShipRepository.GetCurrentMemberShipAsync(id, ct: cancellationToken);
+            if (current != null)
             {
-                Id = member.Id,
-                Name = member.Name,
-                Email = member.Email,
-                Phone = member.Phone,
-                Gender = member.Gender.ToString(),
-                DateOfBirth = member.DateOfBrith.ToString("dd/MM/yyyy"),
-                Address = member.Address?.ToString() ?? "Not specified"
-            };
-            
+                details.PlanName = current.Plans?.Name ?? "Unknown plan";
+                details.MembershipStatus = current.Status;
+                details.MembershipStartDate = current.StartDate?.ToString("d MMM yyyy") ?? "-";
+                details.MembershipEndDate = current.EndDate?.ToString("d MMM yyyy") ?? "-";
+            }
+            return details;
         }
 
-        
-        
+        public async Task<MemberUpdateViewModel?> GetMemberToUpdateAsync(int id, CancellationToken cancellationToken)
+        {
+            var member = await _memberRepository.GetByIdAsync(id, cancellationToken: cancellationToken);
+            if (member == null)
+            {
+                return null;
+            }
+            return _mapper.Map<MemberUpdateViewModel>(member);
+        }
+
+        public async Task<bool> UpdateMemberAsync(int id, MemberUpdateViewModel memberUpdateViewModel, CancellationToken cancellationToken)
+        {
+            var member = await _memberRepository.GetByIdAsync(id, cancellationToken: cancellationToken);
+            if (member == null)
+            {
+                return false;
+            }
+
+            // copies Name/Email/Phone + Address fields onto the existing member
+            _mapper.Map(memberUpdateViewModel, member);
+
+            var result = await _memberRepository.UpdateAsync(member, cancellationToken);
+            return result > 0;
+        }
+
+        public async Task<bool> DeleteMemberAsync(int id, CancellationToken cancellationToken)
+        {
+            var member = await _memberRepository.GetByIdAsync(id, cancellationToken: cancellationToken);
+            if (member == null)
+            {
+                return false;
+            }
+
+            // a member with an active/upcoming membership can't be deleted
+            if (await _memberShipRepository.GetCurrentMemberShipAsync(id, ct: cancellationToken) != null)
+            {
+                return false;
+            }
+
+            var result = await _memberRepository.DeleteAsync(member, cancellationToken);
+            return result > 0;
+        }
     }
 }

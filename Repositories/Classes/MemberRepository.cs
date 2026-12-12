@@ -5,31 +5,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GymMangement.Repositories.Classes
 {
-    public class MemberRepository : IMemberRepository
+    public class MemberRepository : GeneraicRepository<Member>, IMemberRepository
     {
-        readonly GymDBContext _context;
-        public MemberRepository( GymDBContext context)
+        public MemberRepository(GymDBContext context) : base(context)
         {
-            _context = context;
         }
 
-        public Task<int> CreateAsync(Member member, CancellationToken cancellationToken = default)
+        // Every member query loads its Address
+        protected override IQueryable<Member> Query(bool tracking)
         {
-            _context.Members.Add(member);
-            return _context.SaveChangesAsync(cancellationToken);
-        }
-
-        public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken cancellationToken = default)
-        {
-            return await _context.Members.AsNoTracking().ToListAsync(cancellationToken);
-        }
-
-        public async Task<Member?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
-        {
-            return await _context.Members
-                .AsNoTracking()
-                .Include(member => member.Address)
-                .SingleOrDefaultAsync(member => member.Id == id, cancellationToken);
+            return base.Query(tracking).Include(m => m.Address);
         }
     }
 }
